@@ -1,0 +1,67 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <title>Resultados de Calificación</title>
+    <style>
+        body { font-family: Arial, sans-serif; max-width: 800px; margin: 0 auto; padding: 20px; }
+        .container { margin-bottom: 20px; }
+        .card { border: 1px solid #ddd; border-radius: 5px; padding: 15px; margin-bottom: 10px; }
+        .btn { padding: 8px 16px; background-color: #0066cc; color: white; border: none; border-radius: 3px; cursor: pointer; }
+        .btn-secondary { background-color: #666; }
+        .flash { padding: 10px; margin-bottom: 10px; border-radius: 3px; }
+        .success { background-color: #d4edda; color: #155724; }
+        .error { background-color: #f8d7da; color: #721c24; }
+        table { width: 100%; border-collapse: collapse; }
+        th, td { padding: 8px 12px; text-align: left; border-bottom: 1px solid #ddd; }
+        th { background-color: #f2f2f2; }
+        .high { color: green; font-weight: bold; }
+        .medium { color: orange; font-weight: bold; }
+        .low { color: red; font-weight: bold; }
+    </style>
+</head>
+<body>
+    <h2>Resultados de Calificación</h2>
+    
+    {% with messages = get_flashed_messages() %}
+      {% if messages %}
+        {% for message in messages %}
+          <div class="flash success">{{ message }}</div>
+        {% endfor %}
+      {% endif %}
+    {% endwith %}
+
+    <table>
+        <thead>
+            <tr>
+                <th>Puesto</th>
+                <th>Empresa</th>
+                <th>Score</th>
+                <th>Status</th>
+                <th>Fecha</th>
+            </tr>
+        </thead>
+        <tbody>
+            {% if resultado %}
+            <tr>
+                <td>{{ resultado.title }}</td>
+                <td>{{ resultado.company }}</td>
+                <td>{{ resultado.score }}%</td>
+                <td><span class="{{ get_status_color(resultado.status) }}">{{ resultado.status }}</span></td>
+                <td></td>
+            </tr>
+            {% else %}
+            <tr>
+                <td colspan="5">No hay resultados disponibles (modo demo)</td>
+            </tr>
+            {% endif %}
+        </tbody>
+    </table>
+    
+    <br>
+    
+    <a href="/upload-cv" class="btn">Subir CV</a>
+    <a href="/post-job" class="btn">Nuevo Puesto</a>
+    <a href="/" class="btn-secondary">Volver al Inicio</a>
+</body>
+</html>

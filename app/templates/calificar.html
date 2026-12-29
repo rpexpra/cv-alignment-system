@@ -1,0 +1,48 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <title>Calificar Puesto: {{ job.title }}</title>
+</head>
+<body>
+    <h2>Calificar Puesto: {{ job.title }} en {{ job.company }}</h2>
+    
+    <p><strong>Descripción:</strong> {{ job.description }}</p>
+    <p><strong>Ubicación:</strong> {{ job.location }}</p>
+    
+    {% if job.status %}
+        <p><strong>Status actual:</strong> <span style="color: {{ get_status_color(job.status) }}">{{ job.status }}</span> 
+        <em>(Score: {{ job.score }}%)</em></p>
+    {% endif %}
+    
+    <form method="POST">
+        <div class="form-group">
+            <label>Seleccionar versión de CV:</label>
+            <select name="cv_version_id">
+                <option value="">-- Seleccione un CV --</option>
+                {% for cv in cv_versions %}
+                <option value="{{ cv.id }}" {% if cv.id in existing_matches|map(attribute='id') %}selected{% endif %}>
+                    {{ cv.original_filename }}
+                </option>
+                {% endfor %}
+            </select>
+        </div>
+        
+        <button type="submit" class="btn">Calificar y Alinear</button>
+        <a href="/" class="btn-secondary">Cancelar</a>
+    </form>
+    
+    {% if existing_matches %}
+    <h3>Matches anteriores para este puesto:</h3>
+    <ul>
+        {% for match in existing_matches %}
+        <li>
+            Match: {{ match.match_score }}% - 
+            {% if match.matched_skills %}Habilidades: {{ match.matched_skills }}{% endif %}
+            {% if match.missing_skills %}Faltantes: {{ match.missing_skills }}{% endif %}
+        </li>
+        {% endfor %}
+    </ul>
+    {% endif %}
+</body>
+</html>

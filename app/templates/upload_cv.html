@@ -1,0 +1,29 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <title>Subir CV</title>
+</head>
+<body>
+    <h2>Subir CV</h2>
+    <p>Selecciona un archivo PDF o de texto con tu currículum:</p>
+    
+    <form method="POST" enctype="multipart/form-data">
+        <div class="form-group">
+            <label>Archivo CV:</label>
+            <input type="file" name="cv_file" accept=".pdf,.doc,.docx,.txt" required>
+            <button type="submit" class="btn">Subir CV</button>
+        </div>
+    </form>
+    
+    <h3>Versiones de CV existentes:</h3>
+    <ul>
+        {% for version in versions %}
+        <li>
+            {{ version.original_filename }} - {{ version.version_date.strftime('%Y-%m-%d %H:%M') }}
+            <br><small>Actual: {{ version.is_current }}</small>
+        </li>
+        {% endfor %}
+    </ul>
+</body>
+</html>
